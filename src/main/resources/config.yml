@@ -1,0 +1,107 @@
+# ============================================
+# ImmersiveWeather Configuration
+# ============================================
+
+debug: false                  # Show temperature in actionbar & log to console
+shelter-check-depth: 10       # Blocks above player to check for shelter
+exempt-worlds: []             # Worlds where all effects are disabled
+
+# ============================================
+# RAIN EFFECTS
+# Applied when raining and player is exposed
+# ============================================
+rain:
+  enabled: true
+  speed-reduction: 0.15       # 15% slower movement
+  crop-growth-multiplier: 1.5 # 50% faster crop growth
+  fire-extinguish-chance: 0.3 # 30% chance to prevent fire spread
+
+# ============================================
+# THUNDERSTORM EFFECTS
+# Stacks with rain effects
+# ============================================
+thunderstorm:
+  enabled: true
+  extra-speed-reduction: 0.1      # Additional 10% on top of rain
+  lightning-strike-chance: 0.0005 # Per-tick chance near player
+  lightning-strike-radius: 30     # Max strike distance (blocks)
+  mob-spawn-multiplier: 1.5       # 50% more hostile spawns
+
+# ============================================
+# COLD BIOME EFFECTS
+# ============================================
+cold:
+  enabled: true
+  speed-reduction-in-snow: 0.2    # 20% slower in snow layers
+  freezing-damage: 1.0            # Half hearts per interval
+  freezing-interval: 100          # Ticks between damage (5 sec)
+  hunger-drain-multiplier: 1.5    # 50% faster hunger loss
+  leather-armor-protection: true  # Leather armor prevents freezing
+
+# ============================================
+# TEMPERATURE SYSTEM
+# Dynamic temperature based on environment
+# ============================================
+temperature:
+  enabled: true
+  base-temperature: 20.0          # Starting temperature (Celsius)
+  update-interval: 20             # Ticks between updates (1 sec)
+
+  # ------------------------------------
+  # Biome Categories
+  # Patterns matched against biome name
+  # ------------------------------------
+  biome-categories:
+    cold:   [SNOW, ICE, FROZEN, COLD, TAIGA]
+    warm:   [DESERT, BADLANDS, SAVANNA]
+    hot:    [NETHER, BASALT, SOUL, WARPED, CRIMSON]
+
+  # ------------------------------------
+  # Temperature Modifiers
+  # ------------------------------------
+  modifiers:
+    # Biome
+    biome-cold: -15.0
+    biome-warm: 15.0
+    biome-hot: 20.0
+
+    # Weather (when exposed)
+    weather-rain: -5.0
+    weather-thunderstorm: -8.0
+    weather-snow: -12.0
+
+    # Time of day
+    time-day: 3.0
+    time-night: -5.0
+
+    # Environment
+    sunlight: 5.0                 # Direct sunlight (sky light 15, daytime)
+    near-lava: 10.0               # Within 3 blocks of lava
+    in-water: -8.0                # Standing in water
+    underground: -3.0             # Below y=50 and not exposed to sky
+    on-fire: 30.0                 # Player is on fire
+
+    # Equipment
+    leather-armor: 5.0            # Per piece of leather armor
+
+  # ------------------------------------
+  # Effect Thresholds (Celsius)
+  # ------------------------------------
+  thresholds:
+    freezing: 0.0                 # Below: freezing damage
+    cold: 10.0                    # Below: slower movement
+    comfortable-min: 15.0
+    comfortable-max: 30.0
+    hot: 35.0                     # Above: faster hunger drain
+    burning: 45.0                 # Above: heat damage
+
+  # ------------------------------------
+  # Effect Intensities
+  # ------------------------------------
+  effects:
+    freezing-damage: 1.0          # Half hearts
+    freezing-interval: 80         # Ticks (4 sec)
+    cold-speed-reduction: 0.1     # 10% slower
+    hot-hunger-multiplier: 1.3    # 30% faster hunger
+    burning-damage: 1.0           # Half hearts
+    burning-interval: 60          # Ticks (3 sec)

@@ -1,0 +1,19 @@
+name: ImmersiveWeather
+version: ${version}
+main: com.immersiveweathers.ImmersiveWeather
+api-version: "1.21"
+description: Makes Minecraft weather more immersive with realistic effects
+author: ImmersiveWeather
+permissions:
+  ImmersiveWeather.*:
+    description: Access to all ImmersiveWeather commands
+    default: op
+  ImmersiveWeather.bypass:
+    description: Toggle weather effect bypass
+    default: op
+    
+commands:
+  ImmersiveWeather:
+    description: Main plugin command
+    aliases: [iw]
+    permission: ImmersiveWeather.*
