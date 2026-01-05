@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.immersiveweathers"
-version = "1.0.0"
+version = "1.8.3"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
